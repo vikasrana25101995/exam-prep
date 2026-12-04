@@ -19,6 +19,7 @@ const NAV = [
   { href: '/admin/practice', label: 'Practice bank', d: 'M4 5h16M4 12h16M4 19h10M18 17l2 2 3-3', admin: true },
   { href: '/admin/import', label: 'Import', d: 'M12 3v12M7 10l5 5 5-5M5 21h14', admin: true },
   { href: '/upgrade', label: 'Go Pro', d: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z', student: true },
+  { href: '/admin/messages', label: 'Messages', d: 'M4 5h16v12H8l-4 3zM8 9h8M8 13h5', admin: true },
   { href: '/account/password', label: 'Change password', d: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2' },
   { href: '/admin/users', label: 'Students', d: 'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8', admin: true },
 ];
