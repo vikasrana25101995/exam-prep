@@ -97,6 +97,9 @@ TURNSTILE_SITE_KEY=...
 TURNSTILE_SECRET_KEY=...
 ```
 
+Each message is also emailed to the support address (`CONTACT.email` in `src/modules/landing/constants`, now examprep.helpdesk@gmail.com) through Resend:
+sign up at resend.com **with that same Gmail**, create an API key and set `RESEND_API_KEY=re_...`. Without a verified domain Resend only delivers to the sign-up email and sends from onboarding@resend.dev; after verifying exam-prep.co.in, set `RESEND_FROM="ExamPrep <support@exam-prep.co.in>"`. Hit Reply in Gmail to answer the visitor.
+
 Locally, without these, Cloudflare's always-pass test keys are used. In production without them the form is disabled and visitors are asked to email instead.
 
 ## Pro subscriptions (Razorpay)

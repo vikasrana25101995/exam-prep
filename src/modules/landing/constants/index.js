@@ -49,5 +49,5 @@ export const PLANS = [
 
 // Shown publicly on the landing page.
 export const CONTACT = {
-  email: 'vikasrana2510organisation@gmail.com',
+  email: 'examprep.helpdesk@gmail.com',
 };

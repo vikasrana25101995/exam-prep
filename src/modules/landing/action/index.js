@@ -1,6 +1,7 @@
 'use server';
 import { supabaseAdmin } from '@/lib/supabase';
-import { turnstileKeys } from '../service';
+import { CONTACT } from '../constants';
+import { emailContactMessage, turnstileKeys } from '../service';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -27,5 +28,6 @@ export async function sendContactAction(_prev, formData) {
     console.error('Contact message failed', error);
     return { error: 'Could not send your message. Please email us instead.', values };
   }
+  await emailContactMessage(values, CONTACT.email);
   return { sent: true };
 }
