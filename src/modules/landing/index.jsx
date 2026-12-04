@@ -3,6 +3,8 @@ import Logo from '@/components/Logo';
 import { APP_NAME, EXAMS } from '@/constants';
 import { HERO } from '@/modules/auth/constants';
 import { CONTACT, FEATURES, PLANS, PREVIEW } from './constants';
+import ContactForm from './ContactForm';
+import { turnstileKeys } from './service';
 import s from './style/index.module.scss';
 
 export default function LandingPage() {
@@ -95,12 +97,14 @@ export default function LandingPage() {
         <section id="contact" className={s.contact}>
           <div>
             <h2 className={s.h2}>Contact us</h2>
-            <p>Questions about mocks, Pro or your account? Write to us and we reply within one working day.</p>
+            <p>Questions about mocks, Pro or your account? Send us a message and we reply within one working day.</p>
+            <div className={s.contactCard}>
+              <span>Or email us</span>
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              <span>{CONTACT.hours}</span>
+            </div>
           </div>
-          <div className={s.contactCard}>
-            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-            <span>{CONTACT.hours}</span>
-          </div>
+          <ContactForm siteKey={turnstileKeys().site} />
         </section>
 
         <section className={s.final}>

@@ -45,8 +45,8 @@ export const PLANS = [
   },
 ];
 
-// ponytail: the address is a guess from the README's domain; set the real inbox (and add phone/WhatsApp) here.
+// Shown publicly on the landing page.
 export const CONTACT = {
-  email: 'support@exam-prep.co.in',
+  email: 'vikasrana2510organisation@gmail.com',
   hours: 'Mon–Sat, 10am–7pm IST',
 };

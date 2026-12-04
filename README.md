@@ -85,3 +85,16 @@ update public.profiles set role = 'pro' where email = 'someone@example.com';   -
 The sidebar shows a **Pro** badge for that account.
 
 Free plan (`student` role) limits, counted in IST: **1 mock per exam each calendar month** and **20 practice questions a day**. They are checked when a mock opens, when a practice set starts, and again on submit. Pro and admin accounts have no limits. Change the numbers in `src/modules/test/constants/index.js` (and the landing page's `PLANS` text). No payments yet: "Go Pro" only means an admin sets the role.
+
+## Contact form
+
+The landing page's contact form saves messages to `contact_messages` (read them in Supabase → Table Editor). Run `supabase/migrations/20261204_contact_messages.sql` once.
+
+Captcha is Cloudflare Turnstile (free). Create a widget at dash.cloudflare.com → Turnstile for your domain, then set on the host:
+
+```
+TURNSTILE_SITE_KEY=...
+TURNSTILE_SECRET_KEY=...
+```
+
+Locally, without these, Cloudflare's always-pass test keys are used. In production without them the form is disabled and visitors are asked to email instead.
