@@ -191,7 +191,7 @@ export async function getPractice(id, userId) {
 }
 
 // ---- Free plan limits. Both return null when the user has no limits (Pro, admin). ----
-const isFree = (user) => user.role === 'student';
+const isFree = (user) => !user.pro;
 
 // Exams with no free mock left this month, counted from submitted attempts.
 // ponytail: a free student can open two mocks before submitting either; the second submit is then refused.

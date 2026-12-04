@@ -107,7 +107,7 @@ export default function LandingPage() {
                 <h3>{p.name} {p.note && <em className={s.save}>{p.note}</em>}</h3>
                 <p className={s.price}><strong>{p.price}</strong> <span>{p.period}</span></p>
                 <ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
-                <Link href="/login" className={p.featured ? s.cta : s.ghost}>{p.cta}</Link>
+                <Link href={p.href ?? '/login'} className={p.featured ? s.cta : s.ghost}>{p.cta}</Link>
               </li>
             ))}
           </ul>

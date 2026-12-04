@@ -11,7 +11,14 @@ import { REMEMBER_COOKIE } from '@/lib/session-cookie';
 const INACTIVE = 'This account has been deactivated. Contact your admin.';
 const BAN = '876000h'; // ~100 years: Supabase's way of blocking a login
 const profiles = () => supabaseAdmin().from('profiles');
-const publicUser = (p) => p && { id: p.id, name: p.name, email: p.email, role: p.role, active: p.active, createdAt: p.created_at };
+// pro: no free-plan limits. Free Pro (role "pro") and admins always; students while a paid plan runs.
+const paidUntil = (p) => (p.pro_until && new Date(p.pro_until) > new Date() ? p.pro_until : null);
+const publicUser = (p) => p && {
+  id: p.id, name: p.name, email: p.email, role: p.role, active: p.active, createdAt: p.created_at,
+  pro: p.role !== 'student' || Boolean(paidUntil(p)),
+  proUntil: paidUntil(p),
+  subscription: p.razorpay_subscription_id ? { plan: p.subscription_plan, status: p.subscription_status } : null,
+};
 
 async function getProfile(id) {
   const { data, error } = await profiles().select().eq('id', id).maybeSingle();

@@ -209,3 +209,14 @@ assert.equal(periodStart(late, 'day').toISOString(), '2026-12-31T18:30:00.000Z')
 assert.equal(periodStart(late, 'month').toISOString(), '2026-12-31T18:30:00.000Z');
 assert.equal(periodStart(new Date('2026-12-04T10:00:00Z'), 'month').toISOString(), '2026-11-30T18:30:00.000Z');
 console.log('plan limit checks passed');
+
+// Razorpay signatures: HMAC-SHA256 hex of payment_id|subscription_id (key secret) and of the raw webhook body.
+const { hmac, validPaymentSignature, validWebhookSignature } = await import('../src/modules/billing/service/signature.js');
+const goodSig = hmac('key_secret', 'pay_1|sub_1');
+assert.ok(validPaymentSignature({ paymentId: 'pay_1', subscriptionId: 'sub_1', signature: goodSig, secret: 'key_secret' }));
+assert.ok(!validPaymentSignature({ paymentId: 'pay_1', subscriptionId: 'sub_2', signature: goodSig, secret: 'key_secret' }));
+assert.ok(!validPaymentSignature({ paymentId: 'pay_1', subscriptionId: 'sub_1', signature: null, secret: 'key_secret' }));
+const hookBody = '{"event":"subscription.charged"}';
+assert.ok(validWebhookSignature({ body: hookBody, signature: hmac('whsec', hookBody), secret: 'whsec' }));
+assert.ok(!validWebhookSignature({ body: `${hookBody} `, signature: hmac('whsec', hookBody), secret: 'whsec' }));
+console.log('billing signature checks passed');

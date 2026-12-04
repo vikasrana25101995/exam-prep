@@ -22,6 +22,10 @@ model Profile {
   name      String    @default("")
   role      Role      @default(student)
   active    Boolean   @default(true)
+  proUntil               DateTime? @map("pro_until") @db.Timestamptz // paid Pro until (Razorpay)
+  razorpaySubscriptionId String?   @unique @map("razorpay_subscription_id")
+  subscriptionPlan       String?   @map("subscription_plan") // "monthly" | "yearly"
+  subscriptionStatus     String?   @map("subscription_status")
   createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
   attempts  Attempt[]
   practice  PracticeSession[]

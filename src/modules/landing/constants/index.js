@@ -18,7 +18,7 @@ export const PREVIEW = {
 };
 
 // Priced under the market (Dec 2026: Testbook Pass ~₹749/yr, Adda247 Prime ₹399–999/yr per exam).
-// ponytail: no billing is wired up yet; every CTA goes to /login.
+// Paid plans are charged by Razorpay (src/modules/billing); keep prices in step with BILLING_PLANS.
 export const PLANS = [
   {
     name: 'Free',
@@ -33,6 +33,7 @@ export const PLANS = [
     period: 'per month',
     features: ['All mock tests', 'Unlimited topic practice', 'Section-wise analysis', 'Answer review'],
     cta: 'Go Pro',
+    href: '/upgrade',
     featured: true,
   },
   {
@@ -42,6 +43,7 @@ export const PLANS = [
     note: 'Save 49%',
     features: ['Everything in Pro', '12 months access', 'New mocks as they release'],
     cta: 'Get yearly',
+    href: '/upgrade',
   },
 ];
 

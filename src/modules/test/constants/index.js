@@ -34,7 +34,7 @@ export function periodStart(now, unit) {
 }
 
 export const mockLimitMsg = (exam) =>
-  `You've used your free ${examName(exam)} mock for this month. It resets on the 1st, or go Pro for unlimited mocks.`;
+  `You've used your free ${examName(exam)} mock for this month. It resets on the 1st, or go Pro (sidebar → Go Pro) for unlimited mocks.`;
 export const practiceLimitMsg = (left) => (left
   ? `Free plan: only ${left} practice question${left === 1 ? '' : 's'} left today. Pick fewer, or go Pro for unlimited practice.`
   : `You've used today's ${FREE_PRACTICE_PER_DAY} free practice questions. Come back tomorrow, or go Pro for unlimited practice.`);

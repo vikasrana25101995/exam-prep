@@ -68,6 +68,7 @@
 
 .cta {
   display: inline-block;
+  border: 0;
   background: var(--blue);
   color: #fff;
   font-weight: 700;
@@ -240,6 +241,7 @@
 
 .ghost {
   display: inline-block;
+  background: none;
   border: 1px solid var(--line);
   color: var(--ink);
   font-weight: 700;

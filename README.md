@@ -98,3 +98,24 @@ TURNSTILE_SECRET_KEY=...
 ```
 
 Locally, without these, Cloudflare's always-pass test keys are used. In production without them the form is disabled and visitors are asked to email instead.
+
+## Pro subscriptions (Razorpay)
+
+Students subscribe at **Go Pro** (`/upgrade`). Razorpay charges monthly or yearly until they cancel; Pro runs while `profiles.pro_until` is in the future. `role = 'pro'` is separate: free Pro that never expires.
+
+Setup:
+1. Run `supabase/migrations/20261204_subscriptions.sql` once in Supabase → SQL Editor.
+2. Razorpay Dashboard → Subscriptions → Plans: create **Pro** (₹99, monthly) and **Pro Yearly** (₹599, yearly).
+3. Razorpay Dashboard → Webhooks: URL `https://<your-site>/api/razorpay/webhook`, a secret of your choice, events `subscription.*` (at least activated, charged, cancelled, halted, completed, pending).
+4. Set on the host (and `.env.local` for testing with `rzp_test_` keys):
+
+```
+RAZORPAY_KEY_ID=rzp_test_...
+RAZORPAY_KEY_SECRET=...
+RAZORPAY_WEBHOOK_SECRET=...
+RAZORPAY_PLAN_PRO_MONTHLY=plan_...
+RAZORPAY_PLAN_PRO_YEARLY=plan_...
+```
+
+Without them the Go Pro page shows "Coming soon". Prices shown on the site live in `src/modules/billing/constants` and the landing `PLANS`; Razorpay charges what its plan says, so keep them in step.
+Cancelling stops renewal only; Pro lasts until the paid period ends.
