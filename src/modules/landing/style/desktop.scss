@@ -39,6 +39,7 @@
 }
 
 .tag {
+  margin: 0;
   display: inline-block;
   background: var(--blue-soft);
   color: var(--navy);
@@ -257,18 +258,6 @@
   .h2 { margin-bottom: 12px; }
 }
 
-.contactCard {
-  background: var(--card);
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
-  padding: 22px 26px;
-  margin-top: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  a { font-size: 17px; font-weight: 700; text-decoration: none; word-break: break-all; &:hover { text-decoration: underline; } }
-  span { color: var(--muted); }
-}
 
 .form {
   background: var(--card);

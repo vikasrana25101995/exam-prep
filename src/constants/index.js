@@ -15,3 +15,7 @@ export const STAGES = [
 
 export const examName = (id) => EXAMS.find((e) => e.id === id)?.name ?? id;
 export const stageName = (id) => STAGES.find((s) => s.id === id)?.name ?? id;
+
+// Public address for SEO (canonical URLs, sitemap, share images). Same SITE_URL as the reset-email links.
+export const SITE_URL = (process.env.SITE_URL || 'https://exam-prep.co.in').replace(/\/$/, '');
+export const SITE_DESCRIPTION = 'Full-length online mock tests for IBPS PO, SBI PO, Clerk, SSC CGL and RRB NTPC with section-wise analysis, answer review and topic practice. Start free.';

@@ -48,5 +48,4 @@ export const PLANS = [
 // Shown publicly on the landing page.
 export const CONTACT = {
   email: 'vikasrana2510organisation@gmail.com',
-  hours: 'Mon–Sat, 10am–7pm IST',
 };
