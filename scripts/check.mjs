@@ -201,3 +201,11 @@ console.log('ai bank checks passed');
 import { snapshot } from '../src/modules/test/service/scoring.js';
 assert.deepEqual(snapshot(test.sections[0], { q1: 1, q3: 9 }).map((q) => q.picked), [1, null, null], 'snapshot keeps picks, drops invalid');
 assert.equal(validateGenerateOptions({ exam: 'railways', stage: 'prelims', paper: 'full', difficulty: 'easy', count: 2 }).opts.sections.length, 3, 'RRB CBT 1 has 3 sections');
+
+// Free plan periods are IST calendar days/months.
+const { periodStart } = await import('../src/modules/test/constants/index.js');
+const late = new Date('2026-12-31T20:00:00Z'); // 1 Jan 01:30 IST
+assert.equal(periodStart(late, 'day').toISOString(), '2026-12-31T18:30:00.000Z');
+assert.equal(periodStart(late, 'month').toISOString(), '2026-12-31T18:30:00.000Z');
+assert.equal(periodStart(new Date('2026-12-04T10:00:00Z'), 'month').toISOString(), '2026-11-30T18:30:00.000Z');
+console.log('plan limit checks passed');

@@ -11,7 +11,7 @@ const sum = (rows) => rows.reduce((a, r) => a + r.count, 0);
 const uniq = (xs) => [...new Set(xs)];
 
 // summary: [{ exam, stage, section, topic, count }] from the practice bank (no question text).
-export default function Picker({ summary }) {
+export default function Picker({ summary, left = null }) {
   const [state, formAction, pending] = useActionState(startPracticeAction, {});
   const exams = EXAMS.filter((e) => summary.some((r) => r.exam === e.id));
   const [exam, setExam] = useState(exams[0]?.id ?? '');
@@ -23,9 +23,10 @@ export default function Picker({ summary }) {
   const inSection = inStage.filter((r) => r.section === section);
   const [topics, setTopics] = useState([]);
   const available = sum(topics.length ? inSection.filter((r) => topics.includes(r.topic)) : inSection);
-  const [count, setCount] = useState(DEFAULT_PRACTICE_QUESTIONS);
-  const [minutes, setMinutes] = useState(suggestedMinutes(DEFAULT_PRACTICE_QUESTIONS, stage));
-  const max = Math.min(MAX_PRACTICE_QUESTIONS, available);
+  const start = Math.max(1, Math.min(DEFAULT_PRACTICE_QUESTIONS, left ?? Infinity));
+  const [count, setCount] = useState(start);
+  const [minutes, setMinutes] = useState(suggestedMinutes(start, stage));
+  const max = Math.min(MAX_PRACTICE_QUESTIONS, available, left ?? Infinity);
 
   // Changing a parent choice resets everything below it to the first option.
   const pickExam = (v) => {
@@ -79,7 +80,7 @@ export default function Picker({ summary }) {
         <input type="number" name="minutes" min="1" max={MAX_PRACTICE_MIN} step="1" required value={minutes}
           onChange={(e) => setMinutes(e.target.value === '' ? '' : Number(e.target.value))} />
       </label>
-      <button className={d.startBtn} disabled={pending || !available}>{pending ? 'Starting…' : 'Start practice'}</button>
+      <button className={d.startBtn} disabled={pending || !available || left === 0}>{pending ? 'Starting…' : 'Start practice'}</button>
       {state.error && <p className={s.error} role="alert">{state.error}</p>}
     </form>
   );

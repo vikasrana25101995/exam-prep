@@ -1,11 +1,11 @@
 import AppShell from '@/components/Sidebar';
 import TestsList from '@/modules/dashboard/TestsList';
 import { requireUser } from '@/modules/auth/service';
-import { listAttempts, listTests } from '@/modules/test/service';
+import { listAttempts, listTests, lockedMockExams } from '@/modules/test/service';
 
 export default async function Page() {
   const user = await requireUser();
-  const [attempts, tests] = await Promise.all([listAttempts(user.id), listTests()]);
+  const [attempts, tests, locked] = await Promise.all([listAttempts(user.id), listTests(), lockedMockExams(user)]);
   return (
     <AppShell user={user}>
       <TestsList
@@ -15,6 +15,7 @@ export default async function Page() {
           minutes: t.sections.reduce((a, x) => a + x.durationMin, 0),
         }))}
         taken={attempts.map((a) => a.testId)}
+        locked={locked ?? []}
       />
     </AppShell>
   );

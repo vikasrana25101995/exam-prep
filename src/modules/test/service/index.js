@@ -1,6 +1,7 @@
 import 'server-only';
 import { randomUUID } from 'crypto';
 import { supabaseAdmin } from '@/lib/supabase';
+import { FREE_MOCKS_PER_EXAM, FREE_PRACTICE_PER_DAY, periodStart } from '../constants';
 import { scoreAttempt, scorePractice, snapshot } from './scoring';
 
 // Tests, sections, questions and attempts live in Supabase (see the schema SQL).
@@ -187,4 +188,25 @@ export async function getPractice(id, userId) {
   if (!UUID.test(id ?? '')) return null;
   const row = must(await db().from('practice_sessions').select().eq('id', id).eq('user_id', userId).maybeSingle());
   return row && toPractice(row);
+}
+
+// ---- Free plan limits. Both return null when the user has no limits (Pro, admin). ----
+const isFree = (user) => user.role === 'student';
+
+// Exams with no free mock left this month, counted from submitted attempts.
+// ponytail: a free student can open two mocks before submitting either; the second submit is then refused.
+export async function lockedMockExams(user) {
+  if (!isFree(user)) return null;
+  const rows = must(await db().from('attempts').select('exam')
+    .eq('user_id', user.id).gte('submitted_at', periodStart(new Date(), 'month').toISOString()));
+  const used = Object.groupBy(rows, (r) => r.exam);
+  return Object.keys(used).filter((exam) => used[exam].length >= FREE_MOCKS_PER_EXAM);
+}
+
+// Practice questions left today (each session's max = its question count).
+export async function freePracticeLeft(user) {
+  if (!isFree(user)) return null;
+  const rows = must(await db().from('practice_sessions').select('max')
+    .eq('user_id', user.id).gte('submitted_at', periodStart(new Date(), 'day').toISOString()));
+  return Math.max(0, FREE_PRACTICE_PER_DAY - rows.reduce((a, r) => a + r.max, 0));
 }

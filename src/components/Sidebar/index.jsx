@@ -30,7 +30,7 @@ export default function AppShell({ user, children }) {
   return (
     <div className={s.shell}>
       <aside className={s.side}>
-        <Link href="/dashboard" className={s.brand}><Logo /> {APP_NAME}</Link>
+        <Link href="/dashboard" className={s.brand}><Logo /> {APP_NAME}{user.role === 'pro' && <span className={s.pro}>Pro</span>}</Link>
         <nav className={s.nav}>
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className={n.href === active ? s.active : undefined} aria-label={n.label}>

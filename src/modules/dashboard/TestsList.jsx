@@ -7,7 +7,8 @@ import s from './style/index.module.scss';
 const PAGE_SIZE = 9;
 
 // tests: slim rows from the page (no questions or answers reach the browser).
-export default function TestsList({ tests, taken }) {
+// locked: exams whose free mock this month is used (free plan only).
+export default function TestsList({ tests, taken, locked = [] }) {
   const [q, setQ] = useState('');
   const [exam, setExam] = useState('');
   const [page, setPage] = useState(0);
@@ -37,7 +38,9 @@ export default function TestsList({ tests, taken }) {
             <p className={s.label}>{examName(t.exam)} · {stageName(t.stage)}</p>
             <h3>{t.title}</h3>
             <p className={s.info}>{t.questions} questions · {t.minutes} minutes · {t.sections} sections</p>
-            <Link href={`/test/${t.id}`} className={s.startBtn}>{takenSet.has(t.id) ? 'Retake' : 'Start'}</Link>
+            {locked.includes(t.exam)
+              ? <p className={s.info}>Free mock for {examName(t.exam)} used this month. Go Pro for unlimited mocks.</p>
+              : <Link href={`/test/${t.id}`} className={s.startBtn}>{takenSet.has(t.id) ? 'Retake' : 'Start'}</Link>}
           </section>
         ))}
       </div>

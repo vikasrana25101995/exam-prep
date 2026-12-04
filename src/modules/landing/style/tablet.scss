@@ -1,0 +1,8 @@
+.nav { padding: 20px 40px; }
+.hero { grid-template-columns: 1fr; padding: 40px 40px 60px; gap: 40px; }
+.heroTitle { font-size: 46px; }
+.preview { justify-self: start; }
+.exams { grid-template-columns: repeat(2, 1fr); }
+.main { padding: 50px 40px 30px; gap: 56px; }
+.plans { grid-template-columns: 1fr; max-width: 480px; }
+.contact { grid-template-columns: 1fr; }

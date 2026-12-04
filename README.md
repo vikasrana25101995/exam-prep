@@ -73,3 +73,15 @@ Shared: `src/constants` (app name, exams, stages), `src/lib/db.js`, `src/compone
 1. `src/constants/index.js` → set `live: true` on the exam.
 2. Optional: add a section template in `src/modules/admin/constants` → `TEMPLATES`.
 3. Create its tests from the admin page.
+
+## Free Pro access (testing)
+
+Run `supabase/migrations/20261204_pro_role.sql` once, then give an account Pro without paying in Supabase → SQL Editor:
+
+```sql
+update public.profiles set role = 'pro' where email = 'someone@example.com';   -- back: role = 'student'
+```
+
+The sidebar shows a **Pro** badge for that account.
+
+Free plan (`student` role) limits, counted in IST: **1 mock per exam each calendar month** and **20 practice questions a day**. They are checked when a mock opens, when a practice set starts, and again on submit. Pro and admin accounts have no limits. Change the numbers in `src/modules/test/constants/index.js` (and the landing page's `PLANS` text). No payments yet: "Go Pro" only means an admin sets the role.

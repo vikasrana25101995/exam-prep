@@ -11,6 +11,7 @@ datasource db {
 enum Role {
   admin
   student
+  pro // Pro access without paying; set by hand in the database
 }
 
 // One row per Supabase auth user (auth.users), created by the on_auth_user_created trigger.
